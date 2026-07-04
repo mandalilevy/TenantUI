@@ -1,0 +1,120 @@
+.payments-page {
+  padding: 24px;
+  background: #f8fafc;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  margin: 0;
+  color: #0f172a;
+}
+
+.page-header p {
+  margin-top: 6px;
+  color: #64748b;
+}
+
+.pay-btn {
+  background: #2563eb !important;
+  color: white !important;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.stat-card mat-icon {
+  font-size: 34px;
+  width: 34px;
+  height: 34px;
+}
+
+.rent-card mat-icon {
+  color: #2563eb;
+}
+
+.paid-card mat-icon {
+  color: #10b981;
+}
+
+.pending-card mat-icon {
+  color: #ef4444;
+}
+
+.table-panel {
+  border-radius: 16px;
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+}
+
+.badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.paid {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.pending {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.receipt-btn {
+  color: #2563eb;
+}
+
+.download-btn {
+  color: #10b981;
+}
+
+@media (max-width: 768px) {
+
+  .payments-page {
+    padding: 16px;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .pay-btn {
+    width: 100%;
+  }
+
+}

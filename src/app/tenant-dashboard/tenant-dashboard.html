@@ -1,0 +1,138 @@
+<div class="dashboard-container">
+
+  <!-- WELCOME -->
+  <div class="welcome-card">
+
+    <div>
+      <h1>Good Evening, John Mwangi 👋</h1>
+      <p>Riverside Apartments • Unit A-12</p>
+    </div>
+
+    <div class="avatar">
+      JM
+    </div>
+
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+
+    <mat-card class="stat-card rent">
+
+      <mat-icon>payments</mat-icon>
+
+      <div>
+        <span class="label">Current Rent</span>
+        <h2>KES 15,000</h2>
+        <small>Due 5 Jul 2026</small>
+      </div>
+
+    </mat-card>
+
+    <mat-card class="stat-card balance">
+
+      <mat-icon>warning</mat-icon>
+
+      <div>
+        <span class="label">Outstanding Balance</span>
+        <h2>KES 3,500</h2>
+        <small>Requires attention</small>
+      </div>
+
+    </mat-card>
+
+    <mat-card class="stat-card lease">
+
+      <mat-icon>home</mat-icon>
+
+      <div>
+        <span class="label">Lease Status</span>
+        <h2>Active</h2>
+        <small>Expires Dec 2026</small>
+      </div>
+
+    </mat-card>
+
+    <mat-card class="stat-card paid">
+
+      <mat-icon>check_circle</mat-icon>
+
+      <div>
+        <span class="label">Payment Status</span>
+        <h2>Paid</h2>
+        <small>June Payment Received</small>
+      </div>
+
+    </mat-card>
+
+  </div>
+
+
+
+  
+  <!-- RECENT PAYMENTS -->
+  <mat-card class="panel">
+
+    <div class="panel-header">
+      <h3>Recent Payments</h3>
+
+      <button mat-button>
+        View All
+      </button>
+    </div>
+
+    <div class="table-container">
+
+      <table mat-table [dataSource]="payments">
+
+        <ng-container matColumnDef="reference">
+          <th mat-header-cell *matHeaderCellDef>Reference</th>
+          <td mat-cell *matCellDef="let p">
+            {{p.reference}}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef>Date</th>
+          <td mat-cell *matCellDef="let p">
+            {{p.date}}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="amount">
+          <th mat-header-cell *matHeaderCellDef>Amount</th>
+          <td mat-cell *matCellDef="let p">
+            KES {{p.amount | number}}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="method">
+          <th mat-header-cell *matHeaderCellDef>Method</th>
+          <td mat-cell *matCellDef="let p">
+            {{p.method}}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let p">
+
+            <span class="badge paid-badge">
+              {{p.status}}
+            </span>
+
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+        <tr mat-row *matRowDef="let row; columns: columns;"></tr>
+
+      </table>
+
+    </div>
+
+  </mat-card>
+
+  
+
+</div>

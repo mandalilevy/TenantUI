@@ -1,0 +1,121 @@
+<div class="payments-page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+
+    <div>
+      <h1>Payments</h1>
+      <p>
+        View payment history, receipts and make rent payments.
+      </p>
+    </div>
+
+    <button mat-raised-button class="pay-btn">
+      <mat-icon>payments</mat-icon>
+      Make Payment
+    </button>
+
+  </div>
+                                                                                                        
+
+  <!-- PAYMENTS TABLE -->
+
+  <mat-card class="table-panel">
+
+    <div class="table-header">
+
+      <h3>Payment History</h3>
+
+      <button mat-stroked-button>
+        <mat-icon>download</mat-icon>
+        Statement
+      </button>
+
+    </div>
+
+    <div class="table-container">
+
+      <table mat-table [dataSource]="payments">
+
+        <!-- REFERENCE -->
+        <ng-container matColumnDef="reference">
+          <th mat-header-cell *matHeaderCellDef>Reference</th>
+          <td mat-cell *matCellDef="let p">
+            {{p.reference}}
+          </td>
+        </ng-container>
+
+        <!-- DATE -->
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef>Date</th>
+          <td mat-cell *matCellDef="let p">
+            {{p.date}}
+          </td>
+        </ng-container>
+
+        <!-- AMOUNT -->
+        <ng-container matColumnDef="amount">
+          <th mat-header-cell *matHeaderCellDef>Amount</th>
+          <td mat-cell *matCellDef="let p">
+            KES {{p.amount | number}}
+          </td>
+        </ng-container>
+
+        <!-- METHOD -->
+        <ng-container matColumnDef="method">
+          <th mat-header-cell *matHeaderCellDef>Method</th>
+          <td mat-cell *matCellDef="let p">
+            {{p.method}}
+          </td>
+        </ng-container>
+
+        <!-- STATUS -->
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+
+          <td mat-cell *matCellDef="let p">
+
+            <span
+              class="badge"
+              [ngClass]="p.status === 'Paid' ? 'paid' : 'pending'">
+
+              {{p.status}}
+
+            </span>
+
+          </td>
+
+        </ng-container>
+
+        <!-- ACTIONS -->
+        <ng-container matColumnDef="actions">
+
+          <th mat-header-cell *matHeaderCellDef>
+            Actions
+          </th>
+
+          <td mat-cell *matCellDef="let p">
+
+            <button mat-icon-button class="receipt-btn">
+              <mat-icon>receipt_long</mat-icon>
+            </button>
+
+            <button mat-icon-button class="download-btn">
+              <mat-icon>download</mat-icon>
+            </button>
+
+          </td>
+
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+      </table>
+
+    </div>
+
+  </mat-card>
+
+</div>

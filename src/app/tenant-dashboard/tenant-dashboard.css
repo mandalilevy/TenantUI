@@ -1,0 +1,173 @@
+.dashboard-container {
+  padding: 24px;
+  background: #f8fafc;
+}
+
+.welcome-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.welcome-card h1 {
+  margin: 0;
+  font-size: 28px;
+  color: #0f172a;
+}
+
+.welcome-card p {
+  margin-top: 8px;
+  color: #64748b;
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 600;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+}
+
+.stat-card mat-icon {
+  font-size: 36px;
+  width: 36px;
+  height: 36px;
+}
+
+.rent mat-icon {
+  color: #2563eb;
+}
+
+.balance mat-icon {
+  color: #ef4444;
+}
+
+.lease mat-icon {
+  color: #10b981;
+}
+
+.paid mat-icon {
+  color: #22c55e;
+}
+
+.label {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.panel {
+  margin-bottom: 20px;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 16px;
+}
+
+.action-card {
+  cursor: pointer;
+  padding: 20px;
+  text-align: center;
+  transition: .3s;
+}
+
+.action-card:hover {
+  transform: translateY(-3px);
+}
+
+.action-card mat-icon {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+  color: #2563eb;
+}
+
+.action-card span {
+  display: block;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+}
+
+.paid-badge {
+  background: #dcfce7;
+  color: #166534;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.notice {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.notice mat-icon {
+  color: #f59e0b;
+}
+
+.notice p {
+  margin-top: 4px;
+  color: #64748b;
+}
+
+@media (max-width: 768px) {
+
+  .dashboard-container {
+    padding: 16px;
+  }
+
+  .welcome-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .welcome-card h1 {
+    font-size: 22px;
+  }
+
+}
